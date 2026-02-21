@@ -1,0 +1,172 @@
+[
+  {
+    "id": "fundamentals-data-types",
+    "title": "Data Types Blitz",
+    "slug": "fundamentals-data-types",
+    "difficulty": "Beginner",
+    "type": "quiz",
+    "track": "Computer Fundamentals",
+    "xpReward": 60,
+    "description": "Pick the correct JavaScript data type behavior.",
+    "successCriteria": [
+      "Select the correct answer"
+    ],
+    "question": "What is the result of `typeof null` in JavaScript?",
+    "options": [
+      "null",
+      "object",
+      "undefined",
+      "number"
+    ],
+    "correctOption": 1,
+    "explanation": "`typeof null` returns `object` because of a historical bug in JavaScript.",
+    "tags": [
+      "fundamentals",
+      "javascript"
+    ]
+  },
+  {
+    "id": "fundamentals-http-basics",
+    "title": "HTTP Status Match",
+    "slug": "fundamentals-http-basics",
+    "difficulty": "Beginner",
+    "type": "quiz",
+    "track": "Computer Fundamentals",
+    "xpReward": 70,
+    "description": "Choose the status code used for a successful resource creation.",
+    "successCriteria": [
+      "Select the correct answer"
+    ],
+    "question": "Which HTTP status code is most appropriate after creating a new record with POST?",
+    "options": [
+      "200 OK",
+      "201 Created",
+      "204 No Content",
+      "302 Found"
+    ],
+    "correctOption": 1,
+    "explanation": "Use 201 when a resource is created successfully.",
+    "tags": [
+      "fundamentals",
+      "http",
+      "api"
+    ]
+  },
+  {
+    "id": "fundamentals-big-o",
+    "title": "Big-O Quick Check",
+    "slug": "fundamentals-big-o",
+    "difficulty": "Beginner",
+    "type": "quiz",
+    "track": "Computer Fundamentals",
+    "xpReward": 80,
+    "description": "Learn runtime basics with quick multiple-choice drills.",
+    "successCriteria": [
+      "Select the correct answer"
+    ],
+    "question": "What is the time complexity of binary search on a sorted array?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "correctOption": 1,
+    "explanation": "Binary search halves the search space each step, so it is O(log n).",
+    "tags": [
+      "fundamentals",
+      "algorithms"
+    ]
+  },
+  {
+    "id": "debug-broken-login",
+    "title": "Debug Broken Login",
+    "slug": "debug-broken-login",
+    "difficulty": "Easy",
+    "type": "code",
+    "track": "Debugging Lab",
+    "xpReward": 120,
+    "description": "Authentication is failing for valid users. Fix the password validation bug and pass all login tests.",
+    "successCriteria": [
+      "Valid email + correct password returns success",
+      "Short passwords are rejected",
+      "Incorrect passwords are rejected"
+    ],
+    "starterCode": "function validateLogin(email, password, dbUser) {\\n  if (!email || !password) return false;\\n  if (email !== dbUser.email) return false;\\n\\n  // BUG: This accidentally allows very short passwords.\\n  if (password.length < 6) return true;\\n\\n  return password === dbUser.password;\\n}\\n\\nmodule.exports = { validateLogin };\\n",
+    "solutionCode": "function validateLogin(email, password, dbUser) {\\n  if (!email || !password) return false;\\n  if (email !== dbUser.email) return false;\\n  if (password.length < 6) return false;\\n  return password === dbUser.password;\\n}\\n\\nmodule.exports = { validateLogin };\\n",
+    "validatorKey": "debug-broken-login",
+    "tags": [
+      "debugging",
+      "auth",
+      "testing"
+    ]
+  },
+  {
+    "id": "debug-cart-total",
+    "title": "Fix Cart Total Bug",
+    "slug": "debug-cart-total",
+    "difficulty": "Easy",
+    "type": "code",
+    "track": "Debugging Lab",
+    "xpReward": 140,
+    "description": "The cart total ignores quantity and applies tax incorrectly. Patch it.",
+    "successCriteria": [
+      "Uses quantity for each line item",
+      "Applies tax after subtotal",
+      "Handles empty carts"
+    ],
+    "starterCode": "function calculateTotal(items, taxRate) {\\n  if (!items || items.length === 0) return 0;\\n\\n  let subtotal = 0;\\n  for (const item of items) {\\n    subtotal += item.price; // BUG: quantity ignored\\n  }\\n\\n  const total = subtotal + taxRate; // BUG: tax applied as flat value\\n  return Number(total.toFixed(2));\\n}\\n\\nmodule.exports = { calculateTotal };\\n",
+    "solutionCode": "function calculateTotal(items, taxRate) {\\n  if (!Array.isArray(items) || items.length === 0) return 0;\\n\\n  let subtotal = 0;\\n  for (const item of items) {\\n    subtotal += item.price * item.quantity;\\n  }\\n\\n  const total = subtotal * (1 + taxRate);\\n  return Number(total.toFixed(2));\\n}\\n\\nmodule.exports = { calculateTotal };\\n",
+    "validatorKey": "debug-cart-total",
+    "tags": [
+      "debugging",
+      "logic"
+    ]
+  },
+  {
+    "id": "api-integration",
+    "title": "API Integration",
+    "slug": "api-integration",
+    "difficulty": "Medium",
+    "type": "code",
+    "track": "API Arena",
+    "xpReward": 180,
+    "description": "Integrate with a mock API and safely handle response edge cases before rendering data.",
+    "successCriteria": [
+      "Returns transformed user list",
+      "Handles non-array payload safely",
+      "Handles API failure without crashing"
+    ],
+    "starterCode": "async function loadUsers(api) {\\n  const response = await api.get('/users');\\n  const users = response.data.users;\\n\\n  return users.map((user) => ({\\n    id: user.id,\\n    displayName: user.name.toUpperCase()\\n  }));\\n}\\n\\nmodule.exports = { loadUsers };\\n",
+    "solutionCode": "async function loadUsers(api) {\\n  try {\\n    const response = await api.get('/users');\\n    const users = Array.isArray(response?.data?.users) ? response.data.users : [];\\n    return users.map((user) => ({\\n      id: user.id,\\n      displayName: String(user.name).toUpperCase()\\n    }));\\n  } catch (error) {\\n    return [];\\n  }\\n}\\n\\nmodule.exports = { loadUsers };\\n",
+    "validatorKey": "api-integration",
+    "tags": [
+      "api",
+      "async",
+      "error-handling"
+    ]
+  },
+  {
+    "id": "performance-optimization",
+    "title": "Performance Optimization",
+    "slug": "performance-optimization",
+    "difficulty": "Hard",
+    "type": "code",
+    "track": "Performance Forge",
+    "xpReward": 260,
+    "description": "A deduplication routine is too slow on large arrays. Optimize runtime while preserving correctness.",
+    "successCriteria": [
+      "Output is correct",
+      "Runtime beats a baseline implementation",
+      "Execution completes under threshold"
+    ],
+    "starterCode": "function uniqueIds(ids) {\\n  const result = [];\\n  for (let i = 0; i < ids.length; i++) {\\n    let seen = false;\\n    for (let j = 0; j < result.length; j++) {\\n      if (result[j] === ids[i]) {\\n        seen = true;\\n        break;\\n      }\\n    }\\n    if (!seen) result.push(ids[i]);\\n  }\\n  return result;\\n}\\n\\nmodule.exports = { uniqueIds };\\n",
+    "solutionCode": "function uniqueIds(ids) {\\n  const seen = new Set();\\n  const result = [];\\n  for (const id of ids) {\\n    if (!seen.has(id)) {\\n      seen.add(id);\\n      result.push(id);\\n    }\\n  }\\n  return result;\\n}\\n\\nmodule.exports = { uniqueIds };\\n",
+    "validatorKey": "performance-optimization",
+    "tags": [
+      "performance",
+      "algorithms",
+      "benchmarking"
+    ]
+  }
+]

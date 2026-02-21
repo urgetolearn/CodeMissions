@@ -1,0 +1,19 @@
+{
+  "name": "codemissions",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CodeMissions — Learn Coding by Solving Real Engineering Problems.",
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace apps/api\" \"npm run dev --workspace apps/web\"",
+    "build": "npm run build --workspace apps/api && npm run build --workspace apps/web",
+    "start": "concurrently \"npm run start --workspace apps/api\" \"npm run start --workspace apps/web\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
+
